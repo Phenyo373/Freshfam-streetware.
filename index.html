@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    
+    section {
+      padding: 2rem;
+    }
+    
+    .product {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+    
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to FreshFam</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#contact">Contact</a>
+      <a href="#account">Account</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Order Clothes</h2>
+    <div class="product">
+      <img src="Tshirt.jpg" height="300" width="350">
+      <h3>T-Shirt</h3>
+      <p>Price: R350</p>
+      <button onclick="addToCart('T-Shirt', 350)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Tshirt2.jpg" height="300" width="350" alt="">
+      <h3>T-Shirt</h3>
+      <p>Price: R350</p>
+      <button onclick="addToCart('T-Shirt', 350)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="sweter.jpg" height="300" width="300">
+      <h3>Sweater</h3>
+      <p>Price: R350</p>
+      <button onclick="addToCart('Sweater', 350)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="pants.jpg" height="300" width="300" alt="">
+      <h3>track Track Pants</h3>
+      <p>Price: R400</p>
+      <button onclick="addToCart('Track Pants', 400)">Add to Cart</button>
+    </div>
+    <div id="cart">
+      <h3>Cart</h3>
+      <ul id="cart-items"></ul>
+      <p>Total including R150 delivery fee: R<span id="total">0</span></p>
+    </div>
+  </section>
+
+  <section id="account">
+    <h2>Account</h2>
+    <p>Make payments and view receipts here.</p>
+    <button onclick="makePayment()">Make Payment</button>
+    <div id="receipt"></div>
+  </section>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      total += price;
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById('cart-items');
+      const totalElement = document.getElementById('total');
+      cartItems.innerHTML = '';
+      cart.forEach((product) => {
+        const li = document.createElement('li');
+        li.textContent = `${product.item} - R${product.price}`;
+        cartItems.appendChild(li);
+      });
+      totalElement.textContent = total +150;
+    }
+    function generateUniqueCode() {
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+      const numbers = '0123456789';
+      let code = '';
+  
+      // Generate 6 random numbers
+      for (let i = 0; i < 6; i++) {
+        code += numbers.charAt(Math.floor(Math.random() * numbers.length));
+      }
+  
+      // Generate 4 random letters
+      for (let i = 0; i < 4; i++) {
+        code += letters.charAt(Math.floor(Math.random() * letters.length));
+      }
+  
+      return code;
+    }
+    
+    function makePayment() {
+      const uniqueCode = generateUniqueCode();
+      const purchaseDetails = cart.map((product) => `${product.item} - R${product.price}`).join(', ');
+      const     
+message = `Hello, I would like to confirm my purchase. Details: ${purchaseDetails}. Total: R${total}. Unique Code: ${uniqueCode}`;
+  
+      // Redirect to WhatsApp with the pre-filled message
+      const whatsappNumber = '+27 77 413 0705 '; // WhatsApp number in international format
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+    
+      
+    
+  
+  </script>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Owner: Boitshepo Nkwane</p>
+    <p>Email:<a href="freshfamstreetw4re@gmail.com"target=_self title="Email Us">
+      freshfamstreetw4re@gmail.com
+  </a>
+    <p>Phone: 0774130705</p>
+  </section>
+</body>
+
+
+<section id="about">
+  <h2>About</h2>
+  <p>freshfam streetware is a brand that prioretizes both comfort and style insuring the customer's needs are met. we'er deeply rooted within our culture exploring and spreading African tradition</p>
+</section>
+</body>
+</html>
+</body>
+</html>
